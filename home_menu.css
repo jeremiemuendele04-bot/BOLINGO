@@ -1,0 +1,91 @@
+:root{
+    --rose:#ec4899;
+    --rose-light:#f9a8d4;
+}
+
+/* Menu bottom */
+.home-menu{
+    position:fixed;
+    bottom:15px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:10px 14px;
+    display:flex;
+    gap:8px;
+    background:rgba(255,255,255,0.55);
+    backdrop-filter:blur(14px);
+    border-radius:45px;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+    z-index:9999;
+}
+
+/* Boutons */
+.home-menu a{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    text-decoration:none;
+    color:#444;
+    transition:all .25s ease;
+    position:relative;
+}
+
+.home-menu a i{
+    font-size:20px;
+}
+
+.home-menu span{
+    font-size:10px;
+    margin-top:3px;
+}
+
+/* Hover */
+.home-menu a:hover{
+    color:var(--rose);
+}
+
+/* Actif */
+.home-menu a.active{
+    background:var(--rose);
+    color:#fff;
+    box-shadow:0 10px 25px rgba(236,72,153,.5);
+}
+
+/* Bounce animation */
+.home-menu a:active{
+    animation:bounce .35s;
+}
+
+@keyframes bounce{
+    0%{transform:scale(1);}
+    40%{transform:scale(.85);}
+    70%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+/* Mobile optimisation */
+@media(max-width:768px){
+    body{
+        padding-bottom:110px;
+    }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark){
+    .home-menu{
+        background:rgba(30,41,59,.6);
+    }
+
+    .home-menu a{
+        color:#e5e7eb;
+    }
+
+    .home-menu a.active{
+        background:var(--rose);
+        color:#fff;
+    }
+}
